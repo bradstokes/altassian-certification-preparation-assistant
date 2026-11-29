@@ -1,0 +1,5 @@
+name = "academy-exam-mcp"
+main = "worker.mjs"
+compatibility_date = "2026-11-30"
+# Configure APPS_SCRIPT_URL separately; secrets via wrangler secret put.
+# Do not commit live URLs or keys.
