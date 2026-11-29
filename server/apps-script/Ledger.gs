@@ -12,6 +12,7 @@ const LEDGER_HEADERS_={
 let TEST_LEDGER_OVERRIDE_=null;
 let TEST_LEDGER_FAIL_AFTER_=null;
 function ledgerDb_(){
+ if(TEST_DB_OVERRIDE_)must_(TEST_LEDGER_OVERRIDE_,'Synthetic execution cannot access the live ledger');
  const db=TEST_LEDGER_OVERRIDE_||SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('LEDGER_DB_ID')||'');
  must_(db.getId()!==db_().getId(),'Ledger must be separate from exam database');return db;
 }
@@ -76,10 +77,10 @@ function syncLedgerLocked_(a,s,checkpointOnly){
 }
 function syncExamCheckpoint(attemptId){const actor=owner_();return lock_(()=>{const a=attempt_(attemptId,actor),s=bankFor_(a);return syncLedgerLocked_(a,s,true);});}
 function syncExamResults(attemptId){const actor=owner_();return lock_(()=>{const a=attempt_(attemptId,actor),s=bankFor_(a);must_(['COMPLETED','EXPIRED'].includes(a.v[5]),'Only terminal attempts can sync results');return syncLedgerLocked_(a,s,false);});}
-function retryFailedSync(attemptId){return syncExamResults(attemptId);}
+function retryFailedSync(attemptId){const actor=owner_();return lock_(()=>{const a=attempt_(attemptId,actor);return syncLedgerLocked_(a,bankFor_(a),!['COMPLETED','EXPIRED'].includes(a.v[5]));});}
 function reconcileLedger(){const actor=owner_();return lock_(()=>rows_(SHEETS.attempts).filter(r=>r.v[1]===actor&&['COMPLETED','EXPIRED'].includes(r.v[5])).map(a=>{try{return {attemptId:a.v[0],ok:true,summary:syncLedgerLocked_(a,bankFor_(a),false)};}catch(e){return {attemptId:a.v[0],ok:false,error:String(e)};}}));}
 function maybeSyncLedger_(a,s,terminal){
  if(TEST_DB_OVERRIDE_&&!TEST_LEDGER_OVERRIDE_)return;
  if(!TEST_LEDGER_OVERRIDE_&&PropertiesService.getScriptProperties().getProperty('LEDGER_AUTO_SYNC')!=='TRUE')return;
- try{syncLedgerLocked_(a,s,!terminal);}catch(e){try{append_(SHEETS.audit,[id_(),a.v[0],'LEDGER_SYNC_FAILED',utc_(),a.v[1],JSON.stringify({revision:a.v[11],error:String(e).slice(0,500)})]);}catch(ignore){}console.warn('Ledger sync failed; use retryFailedSync or reconcileLedger');}
+ try{const summary=syncLedgerLocked_(a,s,!terminal);append_(SHEETS.audit,[id_(),a.v[0],'LEDGER_SYNC_OK',utc_(),a.v[1],JSON.stringify({revision:a.v[11],summary})]);}catch(e){try{append_(SHEETS.audit,[id_(),a.v[0],'LEDGER_SYNC_FAILED',utc_(),a.v[1],JSON.stringify({revision:a.v[11],error:String(e).slice(0,500)})]);}catch(ignore){}console.warn('Ledger sync failed; use retryFailedSync or reconcileLedger');}
 }
