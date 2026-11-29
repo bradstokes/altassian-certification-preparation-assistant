@@ -5,3 +5,8 @@ This public repository carries a sanitised `plugin/` source mirror of the origin
 The reusable **community starter kit** has independent docs/template versions. Ledger schema is currently **1.0.0**. A schema change must update `templates/ledger/ledger-schema.json`, `Code.gs`, CSVs and protocol documentation together.
 
 For plugin changes: verify official sources, update curricula, run validation, audit secrets, update CHANGELOG, review diff, then explicitly publish a new version using Plugin Creator or its supported deployment workflow. A GitHub commit alone does not update installations.
+
+
+## Security hardening note — November 2026
+
+Public source and packaging were reviewed after the community starter-kit release. The CI workflow is now SHA-pinned and read-only, with full-depth checkout and reachable-history credential scanning. The ZIP packager refuses symlinks and suspicious files. See [security audit](SECURITY_AUDIT.md) for residual provider-cache removal steps. No new version of the original privately installed Academy was published by these repository-only changes.
