@@ -1,51 +1,31 @@
-# Atlassian Certification Preparation Assistant
+# Create Your Own Atlassian Certification Academy
 
-**A free, forkable, unofficial Atlassian certification study starter kit.** Create your own AI tutor, prepare for Atlassian credentials, practise with original scenario questions and preserve **your own** learning evidence without copying anyone else's results.
+Welcome! This branch is the **colleague-friendly, self-service version** of the [Atlassian Academy starter kit](https://github.com/bradstokes/altassian-certification-preparation-assistant).
 
-> **Not affiliated with or endorsed by Atlassian.** It does not contain real Atlassian exam questions, award certifications, guarantee a pass, or provide an exam-proctoring service.
+## Do this first
 
-## Get started
+1. **Fork or download** the repo; keep your version independent.
+2. **Package the plugin:** `python scripts/package_plugin.py --slug my-cert-academy --display-name "My Certification Academy"`.
+3. **Install the ZIP** through your available ChatGPT Plugin Creator workflow, if your account supports it.
+4. **Create a private Google Sheet:** follow [the ledger template guide](templates/ledger/README.md) and run [Code.gs](templates/ledger/Code.gs) in your own Google Apps Script account.
+5. **Connect your own Sheets account**, tell the plugin which workbook is yours, and verify a test write and read-back.
+6. **Start studying**: pick a current Atlassian credential and verify its published exam objectives before any mock.
 
-| Want to… | Start here |
-|---|---|
-| Create my own plugin | [5-minute setup](docs/SETUP_QUICKSTART.md) |
-| Create my own **Google Sheet** | [Blank learner ledger generator](templates/ledger/README.md) |
-| Find an Atlassian credential | [Credential catalogue and official links](docs/CREDENTIALS.md) |
-| Know exactly what's automated | [Limitations](docs/LIMITATIONS.md) |
-| Protect progress and credentials | [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) |
-| Study immediately | [Copy-and-paste prompts](docs/USER_PROMPTS.md) |
-| Troubleshoot setup | [FAQ](docs/FAQ.md) |
-| Fork and contribute | [Contributing](docs/CONTRIBUTING.md) |
+## Essential resources
 
-## Quick-start essentials
+- [Full setup walkthrough](docs/SETUP_QUICKSTART.md)
+- [Native Google Sheets ledger template](templates/ledger/README.md)
+- [Current credential snapshot and official links](docs/CREDENTIALS.md)
+- [Limits: what the plugin cannot do](docs/LIMITATIONS.md)
+- [Security and credential storage](docs/SECURITY.md)
+- [Privacy and separate learner data](docs/PRIVACY.md)
+- [Copy-and-paste study prompts](docs/USER_PROMPTS.md)
+- [Troubleshooting and FAQs](docs/FAQ.md)
 
-1. **Fork or download** this repo. Create your independent Academy ZIP with:
-   ```bash
-   python scripts/package_plugin.py --slug my-atlassian-academy --display-name "My Atlassian Academy"
-   ```
-2. Install through Plugin Creator in an eligible ChatGPT account/workspace. Installation and availability vary by account.
-3. Create a fresh private Google Sheets ledger via [Code.gs](templates/ledger/Code.gs) following [these instructions](templates/ledger/README.md). There are 10 tracking tabs plus Start Here, Dashboard and a credential snapshot.
-4. Connect your OWN Sheets account and **verify** a trial write and read-back. If a connector is unavailable, export results manually rather than assuming automatic storage.
-5. Ask the plugin to verify the **current** official objectives, assess your baseline and build a targeted learning plan.
+**Privacy:** This is a public source repository. Never commit private learner results, credential proof, Google Sheet URLs or tokens. Everyone must have **their own ledger**. Shared generic skills are not a shared exam-history database.
 
-## What's included
+**Unfinished mocks:** A key-free checkpoint records answers/progress only; exact recovery into another chat requires securely retained original question-bank state.
 
-- `plugin/` — public-safe skills and curriculum library for **13 credentials in the 2026-11-29 snapshot** (ACP, ACA and Certificate Holder), with historical retirement notes.
-- `templates/ledger/` — **versioned blank Google Sheets template generator**, schema, and one CSV header per tracking tab. No learner data.
-- `scripts/package_plugin.py` — personalised private plugin ZIP builder, no external dependencies.
-- `docs/` — setup, source links, limitations, privacy, security, contribution and FAQ.
-- `releases/` — historical version register for the private original Academy, not the author's private records.
+**Atlassian:** This is an unofficial practice tool, not an Atlassian exam provider. All generated questions must be original; official exams and real certifications come from Atlassian.
 
-## Official training and practice exams
-
-Consult [Atlassian Learning](https://learning.atlassian.com/learning/certifications) and [official preparation](https://learning.atlassian.com/learning/hub/prepare-for-a-certification) for current details. The [ACP-520 preparation page](https://learning.atlassian.com/learning/collection/certification-prep/atlassian-cloud-organization-admin-prep) has offered a full free Certiverse practice exam; **other credentials may have only sample questions**, and availability can change. The Academy links to available official resources as a **final validation step** after its own internal mock.
-
-## What this is NOT
-
-A GitHub repository isn't a private results database; GitHub Actions Secrets aren't a ChatGPT runtime vault; skills-only plugins don't automatically write Sheets, enforce a timer or provide durable hidden question banks. See [all limitations](docs/LIMITATIONS.md).
-
-## Contribute and customise
-
-Fork, adapt skills and keep your own ledger. Contributions to the common curriculum and documentation are welcome. This source is published under the [MIT licence](LICENSE). Atlassian is a trademark of its respective owner; third-party terms and official learning material remain separate.
-
-**Release note:** This GitHub source mirrors the sanitised original plugin **v1.3.0**, not an automatically deployed version. Older original releases are listed as historical metadata in [releases](docs/RELEASES.md).
+If your account cannot create a ChatGPT plugin, the curriculum and ledger templates can still support a manual study workflow in a ChatGPT Project or another supported assistant.
