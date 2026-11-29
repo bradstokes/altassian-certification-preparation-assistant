@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {handle} from './worker.mjs';
+const env={MCP_ACCESS_TOKEN:'a'.repeat(64),GATEWAY_HMAC_KEY:'b'.repeat(64),APPS_SCRIPT_URL:'https://script.google.com/macros/s/SYNTHETIC/exec'};
+const msg=(method,params={})=>({jsonrpc:'2.0',id:1,method,params});
+const req=(body,token=env.MCP_ACCESS_TOKEN,extra={})=>new Request('https://example.invalid/mcp',{method:'POST',headers:{Authorization:'Bearer '+token,...extra},body:JSON.stringify(body)});
+const nofetch=()=>{throw Error('Unexpected upstream call');};
+test('unauthorised rejected',async()=>assert.equal((await handle(req(msg('tools/list'),'wrong'),env,nofetch)).status,401));
+test('missing config fails closed',async()=>assert.equal((await handle(req(msg('tools/list')),{},nofetch)).status,503));
+test('same secrets rejected',async()=>assert.equal((await handle(req(msg('tools/list')),{...env,GATEWAY_HMAC_KEY:env.MCP_ACCESS_TOKEN},nofetch)).status,503));
+test('browser origin denied',async()=>assert.equal((await handle(req(msg('tools/list'),env.MCP_ACCESS_TOKEN,{Origin:'https://evil.invalid'}),env,nofetch)).status,403));
+test('initialise negotiates protocol',async()=>{const r=await handle(req(msg('initialize',{protocolVersion:'2025-06-18'})),env,nofetch);assert.equal((await r.json()).result.protocolVersion,'2025-06-18');});
+test('tool list excludes administrative operations',async()=>{const r=await handle(req(msg('tools/list')),env,nofetch);const {tools}= (await r.json()).result;assert.equal(tools.length,11);assert.ok(!tools.some(t=>/lock|key|sheet/.test(t.name)));});
+test('unknown operation denied before backend',async()=>{const r=await handle(req(msg('tools/call',{name:'get_sheet',arguments:{}})),env,nofetch);assert.equal((await r.json()).error.code,-32602);});
+test('actor override denied',async()=>{const r=await handle(req(msg('tools/call',{name:'list_banks',arguments:{actor:'other'}})),env,nofetch);assert.equal((await r.json()).error.code,-32602);});
+test('signed payload and safe redirect',async()=>{let calls=0;const mock=async(url,o)=>{calls++;if(calls===1){const e=JSON.parse(o.body);assert.equal(e.payload,JSON.stringify({action:'list_banks',args:{}}));assert.match(e.signature,/^[a-f0-9]{64}$/);assert.equal(o.redirect,'manual');return new Response(null,{status:302,headers:{Location:'https://script.googleusercontent.com/synthetic'}});}assert.equal(o.method,'GET');assert.equal(o.body,undefined);return new Response(JSON.stringify({ok:true,data:[]}));};const r=await handle(req(msg('tools/call',{name:'list_banks',arguments:{}})),env,mock);assert.equal((await r.json()).result.content[0].text,'[]');assert.equal(calls,2);});
+test('unsafe redirect blocked and secret error hidden',async()=>{let calls=0;const mock=async()=>{calls++;return new Response(null,{status:302,headers:{Location:'https://evil.invalid/secret'}});};const r=await handle(req(msg('tools/call',{name:'list_banks',arguments:{}})),env,mock);const result=(await r.json()).result;assert.equal(result.isError,true);assert.ok(!JSON.stringify(result).includes('evil'));assert.equal(calls,1);});
