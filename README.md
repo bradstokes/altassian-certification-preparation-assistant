@@ -48,9 +48,13 @@ A GitHub repository isn't a private results database; GitHub Actions Secrets are
 
 Fork, adapt skills and keep your own ledger. Contributions to the common curriculum and documentation are welcome. This source is published under the [MIT licence](LICENSE). Atlassian is a trademark of its respective owner; third-party terms and official learning material remain separate.
 
-**Release note:** This GitHub source mirrors the sanitised original plugin **v1.3.0**, not an automatically deployed version. Older original releases are listed as historical metadata in [releases](docs/RELEASES.md).
+**Release note:** This GitHub source mirrors the sanitised original plugin **v1.4.0**, not an automatically deployed version. Older original releases are listed as historical metadata in [releases](docs/RELEASES.md).
 
 
 ## Security audit and source safeguards
 
 The source has been reviewed across its published Git history and Actions logs. Automatic CI now scans **reachable historical blobs**, pins checkout to an immutable commit, restricts GitHub token permissions and refuses suspicious packaging inputs. See [security audit and remaining GitHub cache follow-up](docs/SECURITY_AUDIT.md). Neither GitHub nor this project can promise that previously public detached commits or external copies are inaccessible.
+
+## v1.4.0 — mandatory mock preflight
+
+Full mocks require verified current official exam objectives, format and published weightings, a complete reviewed locked question bank, objective coverage and realistic source-verified distractors. Missing specifications block an aligned mock; supplementary practice is labelled separately. Timestamped pause/resume and key-free checkpoints are instruction-level protocols, not a background timer or protected state service. See [mandatory acceptance contract](plugin/skills/exam-quality-and-blueprint/references/question-quality-contract.md). Behavioural validation remains dependent on the host and available official sources.
