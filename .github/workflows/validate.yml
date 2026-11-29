@@ -19,5 +19,7 @@ jobs:
         run: python3 scripts/validate.py
       - name: Scan reachable Git history for credentials
         run: python3 scripts/audit_history.py
+      - name: Run security regression tests
+        run: python3 -m unittest discover -s tests -p 'test_security.py' -v
       - name: Test independent plugin packaging
         run: python3 scripts/package_plugin.py --slug example-academy --display-name 'Example Academy'
