@@ -1,0 +1,13 @@
+{
+  "suite": "runAcceptanceTests",
+  "environment": "Google Apps Script",
+  "fixture": "synthetic",
+  "source": "operator-supplied execution log",
+  "date": "2026-11-30",
+  "passed": 29,
+  "failed": 0,
+  "durationSeconds": 112,
+  "engineCommit": "05c9eb49440824d2139e75bb4d43baa778af54ad",
+  "testCommit": "c9a3927eac96d8f96722990ccc083a824f63dc92",
+  "limitations": "Reported execution, not independently reproduced by repository automation. Applies to the earlier core engine, not subsequent ledger integration. Private workbook URLs and identities omitted."
+}
