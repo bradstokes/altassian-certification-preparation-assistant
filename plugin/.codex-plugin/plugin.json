@@ -1,0 +1,23 @@
+{
+  "interface": {
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Show current official Atlassian credentials.",
+      "Help me set up my own private achievement ledger.",
+      "Assess my own baseline and recommend next learning."
+    ],
+    "developerName": "Atlassian Academy Contributors",
+    "displayName": "Atlassian Certification Academy",
+    "shortDescription": "Certification study and exams",
+    "longDescription": "Community Atlassian exam preparation and per-learner private achievement tracking.",
+    "capabilities": []
+  },
+  "name": "atlassian-certification-academy",
+  "version": "1.3.0",
+  "description": "Community Atlassian exam preparation and per-learner private achievement tracking.",
+  "author": {
+    "name": "Atlassian Academy Contributors"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

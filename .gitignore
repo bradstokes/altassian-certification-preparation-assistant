@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+private/
+credentials/
+secrets/
+dist/
+*.tfstate
+*achievement-ledger*.xlsx
+*answer-bank*.json
+__pycache__/
+.venv/
+.DS_Store

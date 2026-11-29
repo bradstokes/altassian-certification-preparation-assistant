@@ -1,2 +1,51 @@
-# altassian-certification-preparation-assistant
-A ChatGPT plugin for Atlassian Certified Professional exam prep. It verifies exam objectives, builds targeted study plans, runs original practice questions and timed mocks, and audits objective coverage. A Google Sheets ledger tracks scores, confidence, mastery, corrections, exam checkpoints and official credentials across certification tracks.
+# Atlassian Certification Preparation Assistant
+
+**A free, forkable, unofficial Atlassian certification study starter kit.** Create your own AI tutor, prepare for Atlassian credentials, practise with original scenario questions and preserve **your own** learning evidence without copying anyone else's results.
+
+> **Not affiliated with or endorsed by Atlassian.** It does not contain real Atlassian exam questions, award certifications, guarantee a pass, or provide an exam-proctoring service.
+
+## Get started
+
+| Want to… | Start here |
+|---|---|
+| Create my own plugin | [5-minute setup](docs/SETUP_QUICKSTART.md) |
+| Create my own **Google Sheet** | [Blank learner ledger generator](templates/ledger/README.md) |
+| Find an Atlassian credential | [Credential catalogue and official links](docs/CREDENTIALS.md) |
+| Know exactly what's automated | [Limitations](docs/LIMITATIONS.md) |
+| Protect progress and credentials | [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) |
+| Study immediately | [Copy-and-paste prompts](docs/USER_PROMPTS.md) |
+| Troubleshoot setup | [FAQ](docs/FAQ.md) |
+| Fork and contribute | [Contributing](docs/CONTRIBUTING.md) |
+
+## Quick-start essentials
+
+1. **Fork or download** this repo. Create your independent Academy ZIP with:
+   ```bash
+   python scripts/package_plugin.py --slug my-atlassian-academy --display-name "My Atlassian Academy"
+   ```
+2. Install through Plugin Creator in an eligible ChatGPT account/workspace. Installation and availability vary by account.
+3. Create a fresh private Google Sheets ledger via [Code.gs](templates/ledger/Code.gs) following [these instructions](templates/ledger/README.md). There are 10 tracking tabs plus Start Here, Dashboard and a credential snapshot.
+4. Connect your OWN Sheets account and **verify** a trial write and read-back. If a connector is unavailable, export results manually rather than assuming automatic storage.
+5. Ask the plugin to verify the **current** official objectives, assess your baseline and build a targeted learning plan.
+
+## What's included
+
+- `plugin/` — public-safe skills and curriculum library for **13 credentials in the 2026-11-29 snapshot** (ACP, ACA and Certificate Holder), with historical retirement notes.
+- `templates/ledger/` — **versioned blank Google Sheets template generator**, schema, and one CSV header per tracking tab. No learner data.
+- `scripts/package_plugin.py` — personalised private plugin ZIP builder, no external dependencies.
+- `docs/` — setup, source links, limitations, privacy, security, contribution and FAQ.
+- `releases/` — historical version register for the private original Academy, not the author's private records.
+
+## Official training and practice exams
+
+Consult [Atlassian Learning](https://learning.atlassian.com/learning/certifications) and [official preparation](https://learning.atlassian.com/learning/hub/prepare-for-a-certification) for current details. The [ACP-520 preparation page](https://learning.atlassian.com/learning/collection/certification-prep/atlassian-cloud-organization-admin-prep) has offered a full free Certiverse practice exam; **other credentials may have only sample questions**, and availability can change. The Academy links to available official resources as a **final validation step** after its own internal mock.
+
+## What this is NOT
+
+A GitHub repository isn't a private results database; GitHub Actions Secrets aren't a ChatGPT runtime vault; skills-only plugins don't automatically write Sheets, enforce a timer or provide durable hidden question banks. See [all limitations](docs/LIMITATIONS.md).
+
+## Contribute and customise
+
+Fork, adapt skills and keep your own ledger. Contributions to the common curriculum and documentation are welcome. This source is published under the [MIT licence](LICENSE). Atlassian is a trademark of its respective owner; third-party terms and official learning material remain separate.
+
+**Release note:** This GitHub source mirrors the sanitised original plugin **v1.3.0**, not an automatically deployed version. Older original releases are listed as historical metadata in [releases](docs/RELEASES.md).

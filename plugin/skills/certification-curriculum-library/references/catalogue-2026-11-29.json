@@ -1,0 +1,304 @@
+{
+  "snapshot_date": "2026-11-29",
+  "notes": "Verified official Atlassian catalogue snapshot. 5 ACP, 3 ACA, 5 ACH. Credential page existence is supported, but exact exam specs and open registration require fresh verification. Some catalogue web views omit certificates listed on official individual pages.",
+  "atlassian_credential_catalogue": "https://learning.atlassian.com/learning/certifications",
+  "training_hub": "https://learning.atlassian.com/learning/hub/prepare-for-a-certification",
+  "registration_portal": "https://cp.certmetrics.com/atlassian/en",
+  "certiverse_process": "https://community.atlassian.com/forums/discussion/3204237/certiverse-is-live-for-all-atlassian-credential-exams",
+  "important_change_notice": "https://community.atlassian.com/forums/discussion/3284331/certification-updates-upcoming-changes-to-the-jira-cloud-administration-exams",
+  "credentials": [
+    {
+      "id": "ACP-520",
+      "name": "Atlassian Cloud Organization Admin",
+      "category": "ACP",
+      "status": "active",
+      "credential": "https://learning.atlassian.com/learning/certifications/atlassian-cloud-organization-admin",
+      "prep": "https://learning.atlassian.com/learning/collection/certification-prep/atlassian-cloud-organization-admin-prep",
+      "sample_resource": null,
+      "official_full_practice": "confirmed_free_via_certiverse_from_prep_page",
+      "notice": "April 2026 refreshed exam; 45 questions, 90 minutes, three options, one correct. Historical 18/13/6/8 allocation is not newly confirmed.",
+      "guide": "acp-520.md",
+      "canonical_id": "ACP-520",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live; never inherit ACP-520 format"
+    },
+    {
+      "id": "ACP-120",
+      "name": "Jira Administration for Cloud",
+      "category": "ACP",
+      "status": "active_revision_announced",
+      "credential": "https://community.atlassian.com/learning/certifications/jira-administration-for-cloud",
+      "prep": "https://learning.atlassian.com/learning/collection/certification-prep/jira-administration-for-cloud-prep",
+      "sample_resource": "https://community.atlassian.com/learning/course/jira-administration-for-cloud-certification-prep-resources",
+      "official_full_practice": "announced_for_january_2027_refresh_not_confirmed_live",
+      "notice": "ACP-120 will include selected ACP-620 content in the January 2027 refresh; maintain old/new exam profile snapshots separately.",
+      "guide": "acp-120.md",
+      "canonical_id": "ACP-120",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live; never inherit ACP-520 format"
+    },
+    {
+      "id": "ACP-220",
+      "name": "Confluence Administration for Cloud",
+      "category": "ACP",
+      "status": "active",
+      "credential": "https://community.atlassian.com/learning/certifications/confluence-admin-certification",
+      "prep": "https://learning.atlassian.com/collection/certification-prep/confluence-administrator-for-cloud-prep",
+      "sample_resource": "https://learning.atlassian.com/learning/course/confluence-administration-certification-prep-resources",
+      "official_full_practice": "not_verified",
+      "notice": "Official preparation course includes sample questions and sandbox challenges; do not assert a full-length official practice exam.",
+      "guide": "acp-220.md",
+      "canonical_id": "ACP-220",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live; never inherit ACP-520 format"
+    },
+    {
+      "id": "ACP-420",
+      "name": "Managing Jira Service Projects for Cloud",
+      "category": "ACP",
+      "status": "active",
+      "credential": "https://community.atlassian.com/learning/certifications/managing-jira-service-projects-for-cloud",
+      "prep": "https://community.atlassian.com/learning/collection/certification-prep/managing-jira-service-projects-for-cloud-prep",
+      "sample_resource": "https://community.atlassian.com/learning/course/managing-jira-service-projects-for-cloud-certification-prep-resources",
+      "official_full_practice": "not_verified",
+      "notice": "September 2026 Atlassian announcement says ACP-420 is unaffected by ACP-120/620 merger. Official sample questions available through prep course.",
+      "guide": "acp-420.md",
+      "canonical_id": "ACP-420",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live; never inherit ACP-520 format"
+    },
+    {
+      "id": "ACP-620",
+      "name": "Managing Jira Projects for Cloud",
+      "category": "ACP",
+      "status": "retiring_2027_01",
+      "credential": "https://learning.atlassian.com/learning/certifications/managing-jira-projects-for-cloud-certification",
+      "prep": "https://community.atlassian.com/learning/collection/certification-prep/managing-jira-projects-for-cloud-prep",
+      "sample_resource": "https://community.atlassian.com/learning/course/managing-jira-projects-for-cloud-certification-prep-resources",
+      "official_full_practice": "not_verified",
+      "notice": "Retirement in January 2027; Atlassian statement advises sitting before 8 January 2027; incorporate some content into revised ACP-120. Recheck exact deadline.",
+      "guide": "acp-620.md",
+      "canonical_id": "ACP-620",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live; never inherit ACP-520 format"
+    },
+    {
+      "id": "ROVO-FUNDAMENTALS",
+      "name": "Rovo Fundamentals certificate",
+      "category": "ACH",
+      "status": "active",
+      "credential": "https://learning.atlassian.com/learning/certifications/rovo-fundamentals",
+      "prep": "https://learning.atlassian.com/learning/path/get-the-most-out-of-rovo",
+      "sample_resource": null,
+      "official_full_practice": "not_verified",
+      "notice": "Free certificate (distinct from ACP). Atlassian Jan 2026 certificate announcement cited 20 questions / 45 minutes, single-select, open book for certificate exams generally; reverify current Rovo-specific details before mock.",
+      "guide": "rovo-fundamentals.md",
+      "canonical_id": "ACH-ROVO-FUNDAMENTALS",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live; never inherit ACP-520 format"
+    },
+    {
+      "id": "ACA-900",
+      "name": "Jira Essentials",
+      "category": "ACA",
+      "status": "active",
+      "credential": "https://learning.atlassian.com/learning/certifications/jira-software-essentials-certification",
+      "prep": "https://learning.atlassian.com/learning/collection/certification-prep/jira-software-essentials-prep",
+      "guide": "aca-900.md",
+      "competencies": [
+        "jira navigation",
+        "work items",
+        "boards",
+        "filters",
+        "agile scrum kanban",
+        "team collaboration",
+        "rovo jira"
+      ],
+      "official_full_practice": "not_verified",
+      "notice": "Also historically named Jira Software Essentials; confirm current title and exam edition.",
+      "canonical_id": "ACA-900",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live: count, duration, response format, open-book rules, pass criteria and attempts not assumed."
+    },
+    {
+      "id": "ACA-920",
+      "name": "Confluence Essentials",
+      "category": "ACA",
+      "status": "active",
+      "credential": "https://community.atlassian.com/learning/certifications/confluence-essentials",
+      "prep": "https://learning.atlassian.com/learning/collection/certification-prep/confluence-essentials-prep",
+      "guide": "aca-920.md",
+      "competencies": [
+        "confluence pages",
+        "spaces",
+        "sharing",
+        "content restrictions",
+        "search",
+        "collaboration"
+      ],
+      "official_full_practice": "not_verified",
+      "notice": "Use official preparation sample questions where offered; no full official practice exam verified.",
+      "canonical_id": "ACA-920",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live: count, duration, response format, open-book rules, pass criteria and attempts not assumed."
+    },
+    {
+      "id": "ACA-925",
+      "name": "Jira Service Management Agent Essentials",
+      "category": "ACA",
+      "status": "active",
+      "credential": "https://community.atlassian.com/learning/certifications/jira-service-management-certification",
+      "prep": "https://community.atlassian.com/learning/collection/cert-prep/jira-service-management-agent-essentials-prep",
+      "guide": "aca-925.md",
+      "competencies": [
+        "service queues",
+        "request handling",
+        "agent collaboration",
+        "knowledge",
+        "incident and service management"
+      ],
+      "official_full_practice": "not_verified",
+      "notice": "Official prep collection confirms sample questions.",
+      "canonical_id": "ACA-925",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live: count, duration, response format, open-book rules, pass criteria and attempts not assumed."
+    },
+    {
+      "id": "CLOUD-FUNDAMENTALS",
+      "name": "Atlassian Cloud Fundamentals",
+      "category": "ACH",
+      "status": "active",
+      "credential": "https://community.atlassian.com/learning/certifications/atlassian-cloud-fundamentals",
+      "prep": "https://community.atlassian.com/learning/certifications/atlassian-cloud-fundamentals",
+      "guide": "cloud-fundamentals.md",
+      "competencies": [
+        "cloud platform",
+        "organisations and sites",
+        "users and collaboration",
+        "cross-product concepts",
+        "security basics"
+      ],
+      "official_full_practice": "not_verified",
+      "notice": "Replaces retired ACA-915 Cloud Foundations; official announcements call the newer certificate ACH-820, reconfirm code before recording.",
+      "canonical_id": "CLOUD-FUNDAMENTALS",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live: count, duration, response format, open-book rules, pass criteria and attempts not assumed."
+    },
+    {
+      "id": "JSM-AI-FUNDAMENTALS",
+      "name": "Jira Service Management with AI Fundamentals",
+      "category": "ACH",
+      "status": "active",
+      "credential": "https://community.atlassian.com/learning/certifications/jira-service-management-with-AI-fundamentals",
+      "prep": "https://learning.atlassian.com/learning/path/get-the-most-out-of-jira-service-management",
+      "guide": "jsm-ai-fundamentals.md",
+      "competencies": [
+        "service requests",
+        "agent work",
+        "AI help",
+        "knowledge",
+        "service operations"
+      ],
+      "official_full_practice": "not_verified",
+      "notice": "Certificate is separate from ACA-925. Community sources refer to ACH-815; confirm current official exam code before claiming it.",
+      "canonical_id": "JSM-AI-FUNDAMENTALS",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live: count, duration, response format, open-book rules, pass criteria and attempts not assumed."
+    },
+    {
+      "id": "FORGE-FUNDAMENTALS",
+      "name": "Forge Fundamentals",
+      "category": "ACH",
+      "status": "active",
+      "credential": "https://community.atlassian.com/learning/certifications/forge-fundamentals",
+      "prep": "https://learning.atlassian.com/path/get-the-most-out-of-forge",
+      "guide": "forge-fundamentals.md",
+      "competencies": [
+        "forge architecture",
+        "manifest modules",
+        "app installation",
+        "deployments",
+        "permissions",
+        "storage",
+        "APIs"
+      ],
+      "official_full_practice": "not_verified",
+      "notice": "Official free developer certificate. Not an ACP/ACA proctored exam.",
+      "canonical_id": "FORGE-FUNDAMENTALS",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live: count, duration, response format, open-book rules, pass criteria and attempts not assumed."
+    },
+    {
+      "id": "LOOM-FUNDAMENTALS",
+      "name": "Loom Fundamentals",
+      "category": "ACH",
+      "status": "active",
+      "credential": "https://learning.atlassian.com/learning/certifications/loom-fundamentals",
+      "prep": "https://learning.atlassian.com/learning/path/get-the-most-out-of-loom",
+      "guide": "loom-fundamentals.md",
+      "competencies": [
+        "video recording",
+        "editing",
+        "sharing",
+        "privacy",
+        "collaboration",
+        "AI summaries"
+      ],
+      "official_full_practice": "not_verified",
+      "notice": "Current official page says Loom Fundamentals; older names Loom Essentials / ACA-930 may be historical and must not be treated as active synonyms without verification.",
+      "canonical_id": "LOOM-FUNDAMENTALS",
+      "availability_verified": "2026-11-29",
+      "exam_details": "Verify live: count, duration, response format, open-book rules, pass criteria and attempts not assumed."
+    }
+  ],
+  "active_counts_at_snapshot": {
+    "ACP": 5,
+    "ACA": 3,
+    "ACH": 5,
+    "total": 13
+  },
+  "retired_or_replaced": [
+    {
+      "id": "ACA-905",
+      "title": "Jira Software Board Configuration",
+      "status": "retired",
+      "effective": "2026-07-28",
+      "replacement": "Content covered in Jira Essentials / ACP paths as applicable; never offer retired exam registration",
+      "evidence": "https://community.atlassian.com/forums/discussion/3266511/atlassian-certification-badges-what-the-new-framework-makes-clear"
+    },
+    {
+      "id": "ACA-910",
+      "title": "ITSM with Jira Service Management Foundations",
+      "status": "retired_or_replaced_2026",
+      "replacement": "Jira Service Management with AI Fundamentals ACH; verify historical candidate records",
+      "evidence": "https://community.atlassian.com/forums/discussion/3254803/which-atlassian-associate-exam-was-the-hardest-my-personal-ranking"
+    },
+    {
+      "id": "ACA-915",
+      "title": "Atlassian Cloud Foundations",
+      "status": "retired_2026_08",
+      "replacement": "Atlassian Cloud Fundamentals ACH certificate",
+      "evidence": "https://community.atlassian.com/forums/discussion/3271605/did-you-know-about-this-brand-new-certificate"
+    },
+    {
+      "id": "ACP-620",
+      "title": "Managing Jira Projects for Cloud",
+      "status": "retiring_january_2027",
+      "replacement": "Updated ACP-120 absorbs selected domains",
+      "evidence": "https://learning.atlassian.com/learning/certifications/managing-jira-projects-for-cloud-certification"
+    },
+    {
+      "id": "ACA-930",
+      "title": "Loom Essentials (historical name/code)",
+      "status": "historical_status_unverified",
+      "replacement": "Current Loom Fundamentals certificate; verify if a historical achieved credential is supplied",
+      "evidence": "https://learning.atlassian.com/learning/certifications/loom-fundamentals"
+    }
+  ],
+  "designations": {
+    "type": "recognition_not_standalone_exam",
+    "source": "https://community.atlassian.com/learning/hub/resources-and-support/atlassian-certified-designations",
+    "instruction": "Track only when current official designation rules/credential evidence confirm it; do not invent exams, automatically award, or count towards active exam total."
+  },
+  "cross_level_rules": "ACH certificates are not ACA exams, ACA exams not ACP; independently verify duration, selection format, retakes and provider."
+}

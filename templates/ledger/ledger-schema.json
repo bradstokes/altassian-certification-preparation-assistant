@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-29",
+  "purpose": "Blank private learner achievement ledger",
+  "note": "Never commit filled-in workbooks or hidden active mock answer keys.",
+  "tabs": {
+    "Certification Portfolio": [
+      "Credential ID",
+      "Credential Level",
+      "Official Title",
+      "Exam Version",
+      "Preparation Status",
+      "Study Started",
+      "Last Activity",
+      "Mastery Status",
+      "Officially Earned",
+      "Award Date",
+      "Renewal Date",
+      "Credential Evidence URL",
+      "Notes"
+    ],
+    "Exam Specifications": [
+      "Credential ID",
+      "Exam Version",
+      "Exam Title",
+      "Availability Status",
+      "Verified On",
+      "Official Objectives URL",
+      "Question Count",
+      "Duration Minutes",
+      "Answer Format",
+      "Published Domains & Weights",
+      "Passing Score (official only)",
+      "Official Preparation URL",
+      "Official Practice URL",
+      "Source URL",
+      "Notes"
+    ],
+    "Official Objectives": [
+      "Objective ID",
+      "Credential ID",
+      "Exam Version",
+      "Domain ID",
+      "Domain",
+      "Objective or Subobjective",
+      "Weight (if official)",
+      "Source Verified On",
+      "Official Source URL",
+      "Learning Status",
+      "Assessment Status",
+      "Evidence ID",
+      "Freshness Status",
+      "Notes"
+    ],
+    "Competency Mastery": [
+      "Competency ID",
+      "Competency",
+      "Source Credential",
+      "Source Objective ID",
+      "Target Credential",
+      "Evidence ID",
+      "Evidence Type",
+      "Evidence Date",
+      "Outcome",
+      "Confidence",
+      "Mastery Stage",
+      "Behaviour Verified On",
+      "Delta or Gap",
+      "Notes"
+    ],
+    "Learning History": [
+      "Event ID",
+      "Credential ID",
+      "Objective ID",
+      "Module",
+      "Lesson",
+      "Activity Type",
+      "Started On",
+      "Completed On",
+      "Status",
+      "Evidence URL",
+      "Notes"
+    ],
+    "Question Responses": [
+      "Event ID",
+      "Assessment ID",
+      "Credential ID",
+      "Exam Version",
+      "Question ID",
+      "Question Number",
+      "Submitted Response",
+      "Confidence",
+      "Disposition",
+      "Submitted At",
+      "Correct (after final only)",
+      "Amends Event ID",
+      "Notes"
+    ],
+    "Assessment Results": [
+      "Assessment ID",
+      "Credential ID",
+      "Exam Version",
+      "Assessment Type",
+      "Started At",
+      "Completed At",
+      "Correct",
+      "Scored",
+      "Excluded",
+      "Accuracy",
+      "Confidence Summary",
+      "Assessment Status",
+      "Evidence URL",
+      "Notes"
+    ],
+    "Corrections & Audit Log": [
+      "Event ID",
+      "Occurred At",
+      "Entity Type",
+      "Entity ID",
+      "Field",
+      "Previous Value",
+      "New Value",
+      "Reason",
+      "Author or Source",
+      "Parent Event ID",
+      "Evidence URL"
+    ],
+    "Official Credentials": [
+      "Credential ID",
+      "Official Title",
+      "Exam Version",
+      "Provider Record ID",
+      "Awarded On",
+      "Expires On",
+      "Status",
+      "Official Evidence URL",
+      "Verified On",
+      "Notes"
+    ],
+    "Exam Checkpoints": [
+      "Checkpoint ID",
+      "Assessment ID",
+      "Credential ID",
+      "Exam Version",
+      "Question Bank ID",
+      "Bank Version",
+      "Current Item",
+      "Next Item",
+      "Answered Count",
+      "Skipped Count",
+      "Amendments",
+      "Timing Status",
+      "Key-free Snapshot URL",
+      "Created At",
+      "Last Event ID",
+      "Notes"
+    ]
+  },
+  "dropdowns": {
+    "Certification Portfolio": {
+      "Preparation Status": [
+        "Not started",
+        "In progress",
+        "Mock pending",
+        "Ready for official exam",
+        "Completed",
+        "Paused"
+      ],
+      "Mastery Status": [
+        "Studied",
+        "Tested",
+        "Provisionally mastered",
+        "Independently validated",
+        "Officially certified"
+      ]
+    },
+    "Question Responses": {
+      "Confidence": [
+        "Confident",
+        "Somewhat confident",
+        "Guessing"
+      ],
+      "Disposition": [
+        "Submitted",
+        "Skipped",
+        "Amended"
+      ]
+    },
+    "Competency Mastery": {
+      "Confidence": [
+        "Confident",
+        "Somewhat confident",
+        "Guessing"
+      ],
+      "Mastery Stage": [
+        "Studied",
+        "Tested",
+        "Provisionally mastered",
+        "Independently validated",
+        "Officially certified"
+      ]
+    },
+    "Assessment Results": {
+      "Assessment Status": [
+        "Not started",
+        "In progress",
+        "Finalised",
+        "Invalidated"
+      ]
+    },
+    "Exam Specifications": {
+      "Availability Status": [
+        "Active",
+        "Retiring",
+        "Retired",
+        "Announced",
+        "Unknown"
+      ]
+    }
+  }
+}

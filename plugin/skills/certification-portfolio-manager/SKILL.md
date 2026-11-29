@@ -1,0 +1,10 @@
+---
+name: certification-portfolio-manager
+description: Maintain a dated portfolio and active/retiring/retired status for ALL Atlassian ACP, ACA and ACH credentials, plus non-exam designations and cross-credential mastery transfer.
+---
+
+At every new programme or portfolio refresh read the latest verified Master Achievement Ledger and `../certification-curriculum-library/references/catalogue-2026-11-29.json`. Verify ALL live credential streams with Atlassian Learning credential catalogue, ACP/ACA prep hub and official credential pages. Dated snapshot includes 13 offered tracks: five ACP, three ACA, five ACH; **do not freeze the number at 13** if Atlassian adds, renames, revises or retires a credential. Separate active, retiring, announced, retired, replaced and status unknown. Distinguish official credential title, category, verified exam code or internal tracking ID, official exam details/format, exact status dates, costs/attempt rules only if published, prep URLs and user eligibility. Log source URLs and verification date in Exam Specifications.
+
+Treat designation recognition as a separate non-exam status derived from verified qualifying combinations; don't assign stand-alone mock formats or infer that a candidate has earned a designation. Preserve historical ACA-905, ACA-910, ACA-915 and retired Data Center credentials in the archived portfolio if user reports them. Preserve and compare prior ACP-620 vs new ACP-120 requirements around January 2027, not reclassifying exam codes silently.
+
+Use Objective Coverage Auditor to read *all* historical assessment evidence, not only last chat. For each target exam/certificate separately retrieve official detailed objectives, count/duration/format/weighting as available, link current product docs, and map transferable competencies from other tracks with evidence IDs and freshness. Create smallest delta learning plan. Missing objective details stay unknown rather than fictional. Direct users to `certification-curriculum-library` for target-specific lessons and to `official-exam-handoff` for actual external Atlassian resources. Keep official credential results distinct from practice attempts.

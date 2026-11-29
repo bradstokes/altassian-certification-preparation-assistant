@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Atlassian Academy Contributors"
+  },
+  "description": "Community Atlassian exam preparation and per-learner private achievement tracking.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Show current official Atlassian credentials.",
+          "Help me set up my own private achievement ledger.",
+          "Assess my own baseline and recommend next learning."
+        ],
+        "developerName": "Atlassian Academy Contributors",
+        "displayName": "Atlassian Certification Academy",
+        "shortDescription": "Certification study and exams"
+      }
+    }
+  },
+  "name": "atlassian-certification-academy",
+  "version": "1.3.0"
+}
