@@ -27,3 +27,10 @@ This repository is publicly accessible. The source must remain **learner-neutral
 - **Off-platform sharing:** Do not copy identifiable candidate histories into GitHub issues, examples or support requests.
 
 A lightweight regex scan is not a guarantee of privacy. Review diffs before publishing. See [GitHub's Actions secrets guidance](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
+
+
+## Audit and historical remediation
+
+Read the [29 November 2026 security audit](SECURITY_AUDIT.md). Earlier public commit snapshots contained author-specific practice results and identifying metadata. Those commits were removed from both current branch ancestries, but old commit IDs were still directly retrievable from GitHub's Git object service. The repository owner should request GitHub Support's sensitive-data-removal review and check GitHub's secret-scanning alerts; **changing a file or force-updating a branch alone cannot prove permanent removal**.
+
+New CI reviews reachable Git history, and the independent ZIP packager rejects symlinks, unexpected binary assets, and common credential patterns. Inspect all pull requests before merging, because all checks have detection limits.
