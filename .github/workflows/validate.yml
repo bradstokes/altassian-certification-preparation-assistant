@@ -1,4 +1,4 @@
-name: Validate public Academy starter kit
+name: Validate and scan Academy
 on:
   push:
     branches: [main, docs/create-your-own-academy]
@@ -6,12 +6,18 @@ on:
 permissions:
   contents: read
 jobs:
-  validation:
+  security-and-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout source and reachable history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2 pinned SHA
         with:
-          python-version: '3.12'
-      - run: python scripts/validate.py
-      - run: python scripts/package_plugin.py --slug example-academy --display-name "Example Academy"
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate source and native ledger generator
+        run: python3 scripts/validate.py
+      - name: Scan reachable Git history for credentials
+        run: python3 scripts/audit_history.py
+      - name: Test independent plugin packaging
+        run: python3 scripts/package_plugin.py --slug example-academy --display-name 'Example Academy'
