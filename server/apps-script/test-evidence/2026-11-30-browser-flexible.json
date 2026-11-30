@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "environment": "Deployed owner-only Apps Script web app; synthetic database and ledger",
+  "source": "Operator browser report and independent Google Sheets readback",
+  "result": {
+    "correct": 2,
+    "total": 5,
+    "mode": "FLEXIBLE",
+    "terminalStatus": "EXPIRED",
+    "responseEvents": 6,
+    "amendments": 1,
+    "checkpoints": 6,
+    "assessmentRows": 1,
+    "responseRows": 5,
+    "competencyRows": 5,
+    "successfulSyncEvents": 7,
+    "retryInserted": 0,
+    "pauseRemainingMs": 171745,
+    "resumeRemainingMs": 171745
+  },
+  "verified": [
+    "effective response scoring",
+    "original and amended response preservation",
+    "skip persistence",
+    "pause/resume timing",
+    "deadline expiry on interaction",
+    "terminal result persisted",
+    "ledger projections and idempotent retry"
+  ],
+  "pending": [
+    "explicit manual finish browser test",
+    "strict mode browser test",
+    "different Google account denial",
+    "independent answer-key isolation"
+  ],
+  "limitations": "Synthetic fixture only; no certification credit. Browser actions operator reported, persisted records independently read. No account identifiers or workbook identifiers included."
+}
