@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-30",
+  "environment": "Google Apps Script",
+  "source": "operator-reported suite results across successive installed revisions",
+  "suites": [
+    {
+      "name": "runAcceptanceTests",
+      "passed": 29,
+      "failed": 0
+    },
+    {
+      "name": "runLedgerAcceptanceTests",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "name": "runApiSecurityTests",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "name": "runWebAppAcceptanceTests",
+      "passed": 23,
+      "failed": 0
+    }
+  ],
+  "totalPassed": 95,
+  "totalFailed": 0,
+  "standaloneHistory": [
+    {
+      "passed": 21,
+      "failed": 2
+    },
+    {
+      "passed": 22,
+      "failed": 1
+    },
+    {
+      "passed": 23,
+      "failed": 0
+    }
+  ],
+  "referenceCommit": "f2c9a6ba8d918dced66731e06711a5e764617ecc",
+  "deployment": "Operator reported the web application opens.",
+  "limitations": "Not independently executed; final same-revision full regression not explicitly evidenced in conversation. Browser workflow and access isolation not yet verified. No private identifiers."
+}
