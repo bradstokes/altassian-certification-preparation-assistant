@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-30",
+  "environment": "Google Apps Script",
+  "source": "operator-confirmed execution",
+  "suites": [
+    {
+      "name": "runAcceptanceTests",
+      "passed": 29,
+      "failed": 0
+    },
+    {
+      "name": "runLedgerAcceptanceTests",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "name": "runApiSecurityTests",
+      "passed": 21,
+      "failed": 0
+    }
+  ],
+  "totalPassed": 72,
+  "totalFailed": 0,
+  "referenceCommit": "8324be2f7b24dd129a1aca1aeaa36a8a59b0c071",
+  "limitations": "Operator reported; exact installed revision not attested. Predates standalone web app. No private information."
+}
