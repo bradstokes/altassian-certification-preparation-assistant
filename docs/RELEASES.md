@@ -14,3 +14,7 @@ Public source and packaging were reviewed after the community starter-kit releas
 ## v2.0.0 — 30 November 2026
 
 Private Personal Edition published and read back successfully. Optional standalone owner-only Apps Script app, browser handoff, personal trust restrictions and terminal ledger reconciliation. See [security boundaries](../server/apps-script/PERSONAL-TRUST.md) and [test evidence](../server/apps-script/test-evidence/2026-11-30-browser-final.json). 95 operator-reported automated passes across successive revisions; three synthetic browser scenarios independently reconciled. No public marketplace approval or independent key isolation claimed.
+
+## Standalone engine v2.0.1 — accepted 30 November 2026
+
+98 automated regression passes reported by operator; 19/19 benchmark requests succeeded; synthetic TEST-004 completed 10/10 with checkpoint and final ledger readback verified. Ordinary answer median 5.66 seconds, checkpoint median 7.23 seconds; targets not met but operator reported noticeable improvement. No instrumented prior baseline. Benchmark ran in strict mode, so pause/resume latency not measured. Retain v2.0.1 for personal use; revisit performance only if necessary. See [benchmark evidence](../server/apps-script/test-evidence/2026-11-30-performance-browser.json). Private skills plugin remains v2.0.0; engine version is independent. Production configuration restoration requires owner action.
