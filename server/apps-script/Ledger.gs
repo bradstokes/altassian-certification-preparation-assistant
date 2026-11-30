@@ -33,19 +33,21 @@ function ledgerKey_(name,row){
 }
 function ledgerWrite_(sh,name,wanted){
  const n=LEDGER_HEADERS_[name].length;
- const rows=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,n).getValues():[];
+ if(!wanted.length)return {inserted:0,existing:0};
+ const last=sh.getLastRow();perfCount_('ledgerTableReads');
+ const rows=last>1?sh.getRange(2,1,last-1,n).getValues():[];
  const index=new Map();
  rows.forEach(r=>{const k=ledgerKey_(name,r);if(!index.has(k))index.set(k,[]);index.get(k).push(r);});
  const missing=[];const keys=new Set();
  wanted.forEach(r=>{must_(r.length===n,'Projection width mismatch');const k=ledgerKey_(name,r);must_(!keys.has(k),'Duplicate projection ID');keys.add(k);const matches=index.get(k)||[];must_(matches.length<=1,'Duplicate existing ledger ID: '+name);if(matches.length)must_(ledgerEqual_(matches[0],r),'Ledger conflict: '+name);else missing.push(r);});
- if(missing.length){const at=sh.getLastRow()+1;const need=at+missing.length-1-sh.getMaxRows();if(need>0)sh.insertRowsAfter(sh.getMaxRows(),need);const range=sh.getRange(at,1,missing.length,n);range.setNumberFormat('@');range.setValues(missing.map(r=>r.map(safeCell_)));SpreadsheetApp.flush();const back=range.getValues();must_(back.every((r,i)=>ledgerEqual_(r,missing[i])),'Ledger read-back mismatch: '+name);}
+ if(missing.length){const at=last+1,max=sh.getMaxRows();const need=at+missing.length-1-max;if(need>0)sh.insertRowsAfter(max,need);const range=sh.getRange(at,1,missing.length,n);range.setNumberFormat('@');range.setValues(missing.map(r=>r.map(safeCell_)));perfCount_('ledgerTableWrites');SpreadsheetApp.flush();const back=range.getValues();must_(back.every((r,i)=>ledgerEqual_(r,missing[i])),'Ledger read-back mismatch: '+name);}
  return {inserted:missing.length,existing:wanted.length-missing.length};
 }
 function ledgerAnswer_(e){return e?JSON.stringify(json_(e[3])):'';}
 function ledgerId_(a){return 'ENGINE-'+a.v[0];}
 function ledgerProjection_(a,s,checkpointOnly){
  const aid=ledgerId_(a),code=String(s.p.v[1]),profile=String(s.p.v[0]),bank=String(s.b.v[0]),version=String(s.b.v[2]),source='Academy engine; bank '+bank+'; digest '+a.v[3];
- const ev=events_(a.v[0]).sort((x,y)=>Number(x[7])-Number(y[7])),effective=effective_(a.v[0]),last=ev[ev.length-1],terminal=['COMPLETED','EXPIRED'].includes(a.v[5]);
+ const ev=events_(a.v[0]).sort((x,y)=>Number(x[7])-Number(y[7])),effective=new Map(ev.map(e=>[e[2],e])),last=ev[ev.length-1],terminal=['COMPLETED','EXPIRED'].includes(a.v[5]);
  const revision=Number(a.v[11]),disposition=Number(a.v[10]);
  const timing=rows_(SHEETS.timing).filter(r=>r.v[1]===a.v[0]).map(r=>({event:String(r.v[2]),at:ledgerNorm_(r.v[3]),remainingMs:Number(r.v[4]),revision:Number(r.v[5])})).sort((x,y)=>x.revision-y.revision);
  const checkpointTime=terminal?ledgerNorm_(a.v[12]):(timing.filter(t=>t.revision===revision).pop()?.at|| (last&&Number(last[7])===revision?ledgerNorm_(last[6]):ledgerNorm_(a.v[6])));
@@ -69,11 +71,13 @@ function ledgerProjection_(a,s,checkpointOnly){
  return output;
 }
 function syncLedgerLocked_(a,s,checkpointOnly){
+ const started=Date.now();try{
  const tables=ledgerTables_(ledgerDb_()),projection=ledgerProjection_(a,s,checkpointOnly),summary={};
  // Results last: a visible completed result implies the other projections succeeded.
  const order=['Exam Checkpoints','Question Responses','Corrections & Audit Log','Competency Mastery','Assessment Results'];
  order.forEach((name,i)=>{if(TEST_LEDGER_FAIL_AFTER_===i)throw Error('Synthetic interrupted sync');summary[name]=ledgerWrite_(tables[name],name,projection[name]);});
  return summary;
+ }finally{if(perfMetrics_)perfMetrics_.ledgerMs=(perfMetrics_.ledgerMs||0)+Date.now()-started;}
 }
 function syncExamCheckpoint(attemptId){const actor=owner_();return lock_(()=>{const a=attempt_(attemptId,actor),s=bankFor_(a);return syncLedgerLocked_(a,s,true);});}
 function syncExamResults(attemptId){const actor=owner_();return lock_(()=>{const a=attempt_(attemptId,actor),s=bankFor_(a);must_(['COMPLETED','EXPIRED'].includes(a.v[5]),'Only terminal attempts can sync results');return syncLedgerLocked_(a,s,false);});}
