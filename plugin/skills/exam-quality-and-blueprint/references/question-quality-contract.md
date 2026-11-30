@@ -30,3 +30,6 @@ Capture offset-aware ISO 8601 start immediately before Q1, each answer/skip/amen
 - Perfect score with omitted objectives or allocation drift: provisional result only, coverage gap audit required.
 - Ledger write failure: versioned fallback, no claim of persistence. Read-back verifies stable IDs and values, preserves history.
 
+
+## QA remediation extension (v2.1.0)
+Read `qa-remediation.md` for mandatory independent review, cue screening, difficulty and versioned QA evidence. It supplements, never weakens, the authoritative-profile gate.
