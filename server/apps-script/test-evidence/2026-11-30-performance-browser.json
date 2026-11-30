@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-30",
+  "engineVersion": "2.0.1",
+  "source": "Operator supplied browser diagnostics and independent synthetic database and ledger readback",
+  "operatorFeedback": "It's much better",
+  "requests": {
+    "total": 19,
+    "successful": 19,
+    "failed": 0
+  },
+  "roundTripMs": {
+    "ordinaryAnswers": [
+      4816,
+      6276,
+      5533,
+      5744,
+      5576,
+      5395,
+      6000,
+      6460
+    ],
+    "checkpointAnswers": [
+      8240,
+      6225
+    ],
+    "review": 5539,
+    "amend": 7994,
+    "start": 8209,
+    "finish": 12630,
+    "results": 3569,
+    "dashboard": [
+      5063,
+      9692,
+      6761,
+      3558
+    ]
+  },
+  "medianMs": {
+    "ordinaryAnswer": 5660,
+    "checkpointAnswer": 7232.5
+  },
+  "verified": {
+    "fixture": "TEST-004",
+    "mode": "STRICT",
+    "status": "COMPLETED",
+    "correct": 10,
+    "total": 10,
+    "terminalRevision": 12,
+    "successfulSyncRevisions": [
+      0,
+      5,
+      6,
+      11,
+      12
+    ],
+    "ledgerTotals": {
+      "assessments": 4,
+      "responses": 21,
+      "competencyRecords": 21,
+      "checkpoints": 15,
+      "amendments": 2
+    }
+  },
+  "limitations": [
+    "No instrumented v2.0.0 baseline; improvement is subjective.",
+    "Performance targets not achieved.",
+    "Pause and resume not exercised in this benchmark despite checklist confirmation; prior functional acceptance remains valid.",
+    "No independent full regression rerun; 98 passes operator reported."
+  ],
+  "privacy": "No private account, attempt, workbook or credential identifiers."
+}
