@@ -32,6 +32,7 @@ function apiDispatch_(actor,request){
 function apiReply_(obj){return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);}
 function doPost(e){
  try{
+ if(PropertiesService.getScriptProperties().getProperty('WEB_APP_ENABLED')==='TRUE')return apiReply_({ok:false,error:'METHOD_NOT_ALLOWED'});
  if(!e||!e.postData||typeof e.postData.contents!=='string'||e.postData.contents.length>24000)return apiReply_({ok:false,error:'INVALID_REQUEST'});
  const envelope=JSON.parse(e.postData.contents),actor=authenticateGateway_(envelope);
  const request=JSON.parse(envelope.payload);
@@ -42,4 +43,4 @@ function doPost(e){
  return apiReply_({ok:false,error:['UNAUTHORISED','INVALID_ARGUMENTS','ACTION_NOT_ALLOWED'].includes(m)?m:'REQUEST_REJECTED'});
  }
 }
-function doGet(){return apiReply_({ok:false,error:'METHOD_NOT_ALLOWED'});}
+function doGet(){return typeof webPage_==='function'?webPage_():apiReply_({ok:false,error:'METHOD_NOT_ALLOWED'});}
