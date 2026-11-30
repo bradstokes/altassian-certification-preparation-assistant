@@ -42,7 +42,12 @@
         "ADVANCED": 13
       },
       "historicalWeights": "PROVISIONAL",
-      "release": "BLOCK"
+      "release": "BLOCK",
+      "difficultyDistribution": {
+        "ADVANCED": 8,
+        "APPLIED": 32,
+        "FOUNDATIONAL": 5
+      }
     },
     {
       "paper": 2,
@@ -74,7 +79,12 @@
         "ADVANCED": 13
       },
       "historicalWeights": "PROVISIONAL",
-      "release": "BLOCK"
+      "release": "BLOCK",
+      "difficultyDistribution": {
+        "APPLIED": 26,
+        "ADVANCED": 9,
+        "FOUNDATIONAL": 10
+      }
     },
     {
       "paper": 3,
@@ -106,7 +116,12 @@
         "ADVANCED": 13
       },
       "historicalWeights": "PROVISIONAL",
-      "release": "BLOCK"
+      "release": "BLOCK",
+      "difficultyDistribution": {
+        "FOUNDATIONAL": 9,
+        "APPLIED": 29,
+        "ADVANCED": 7
+      }
     },
     {
       "paper": 4,
@@ -138,7 +153,12 @@
         "ADVANCED": 13
       },
       "historicalWeights": "PROVISIONAL",
-      "release": "BLOCK"
+      "release": "BLOCK",
+      "difficultyDistribution": {
+        "APPLIED": 23,
+        "ADVANCED": 14,
+        "FOUNDATIONAL": 8
+      }
     },
     {
       "paper": 5,
@@ -170,7 +190,12 @@
         "ADVANCED": 13
       },
       "historicalWeights": "PROVISIONAL",
-      "release": "BLOCK"
+      "release": "BLOCK",
+      "difficultyDistribution": {
+        "APPLIED": 29,
+        "ADVANCED": 10,
+        "FOUNDATIONAL": 6
+      }
     }
   ],
   "cueScreen": {
