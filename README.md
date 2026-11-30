@@ -48,7 +48,7 @@ A GitHub repository isn't a private results database; GitHub Actions Secrets are
 
 Fork, adapt skills and keep your own ledger. Contributions to the common curriculum and documentation are welcome. This source is published under the [MIT licence](LICENSE). Atlassian is a trademark of its respective owner; third-party terms and official learning material remain separate.
 
-**Release note:** This GitHub source mirrors the sanitised original plugin **v1.4.0**, not an automatically deployed version. Older original releases are listed as historical metadata in [releases](docs/RELEASES.md).
+**Release note:** This GitHub source mirrors the sanitised original plugin **v2.0.0**, not an automatically deployed version. Older original releases are listed as historical metadata in [releases](docs/RELEASES.md).
 
 
 ## Security audit and source safeguards
@@ -58,3 +58,7 @@ The source has been reviewed across its published Git history and Actions logs. 
 ## v1.4.0 — mandatory mock preflight
 
 Full mocks require verified current official exam objectives, format and published weightings, a complete reviewed locked question bank, objective coverage and realistic source-verified distractors. Missing specifications block an aligned mock; supplementary practice is labelled separately. Timestamped pause/resume and key-free checkpoints are instruction-level protocols, not a background timer or protected state service. See [mandatory acceptance contract](plugin/skills/exam-quality-and-blueprint/references/question-quality-contract.md). Behavioural validation remains dependent on the host and available official sources.
+
+## v2.0.0 — standalone Personal Edition
+
+Use the optional owner-only [Google Apps Script examination app](server/apps-script/STANDALONE.md). See the [personal trust security boundaries](server/apps-script/PERSONAL-TRUST.md) and [verified synthetic acceptance evidence](server/apps-script/test-evidence/2026-11-30-browser-final.json). The skills-only plugin hands off to the browser; no direct MCP or paid hosting is required. The separate application provides durable examination state and interaction-based server deadline enforcement, not independent proctoring or continuous background expiry. The connected account may access keys; this release explicitly prohibits connector key retrieval during live attempts.
