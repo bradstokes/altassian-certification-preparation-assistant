@@ -1,3 +1,4 @@
+import {oauthConfig, authenticate, challenge, protectedMetadata} from './oauth.mjs';
 // Dependency-free single-learner Streamable HTTP MCP adapter for Cloudflare Workers.
 const id={type:'string',pattern:'^[A-Za-z0-9_-]{1,128}$'};
 const rev={type:'integer',minimum:0};
@@ -16,7 +17,7 @@ const defs={
  finish_exam:['Finalise attempt ONLY after explicit learner confirmation',{...attempt,revision:rev}],
  get_results:['Retrieve results of a terminal attempt',attempt]
 };
-const tools=Object.entries(defs).map(([name,[description,properties]])=>({name,description,inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false}}));
+const tools=Object.entries(defs).map(([name,[description,properties]])=>({name,description,annotations:{readOnlyHint:['list_banks','list_attempts','get_question','get_status','get_results'].includes(name),destructiveHint:name==='finish_exam',openWorldHint:false},securitySchemes:[{type:'oauth2',scopes:['exam:operate']}],inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false}}));
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 const rpc=(id,result)=>({jsonrpc:'2.0',id,result});
 const err=(id,code,message)=>({jsonrpc:'2.0',id,error:{code,message}});
@@ -40,12 +41,15 @@ async function gateway(env,action,args,fetcher=fetch){
  const data=await res.json();if(data.ok!==true)throw Error('Backend rejected request');
  return data.data;
 }
-function config(env){return typeof env.MCP_ACCESS_TOKEN==='string'&&env.MCP_ACCESS_TOKEN.length>=43&&typeof env.GATEWAY_HMAC_KEY==='string'&&env.GATEWAY_HMAC_KEY.length>=43&&!equal(env.MCP_ACCESS_TOKEN,env.GATEWAY_HMAC_KEY);}
 export async function handle(request,env,fetcher=fetch){
  const url=new URL(request.url);
+ let cfg;try{cfg=oauthConfig(env);}catch{return json({error:'Unavailable'},503);}
+ if(url.origin!==new URL(cfg.resource).origin)return json({error:'Unknown host'},404);
+ if(url.pathname==='/.well-known/oauth-protected-resource'||url.pathname==='/.well-known/oauth-protected-resource/mcp'){
+ if(request.method!=='GET')return new Response(null,{status:405});return json(protectedMetadata(cfg));
+ }
  if(url.pathname!=='/mcp')return new Response('Not found',{status:404});
- if(!config(env))return json({error:'Unavailable'},503);
- if(!equal(request.headers.get('Authorization'),'Bearer '+env.MCP_ACCESS_TOKEN))return new Response('Unauthorised',{status:401,headers:{'WWW-Authenticate':'Bearer','Cache-Control':'no-store'}});
+ try{await authenticate(request.headers.get('Authorization'),cfg,fetcher);}catch{return new Response('Unauthorised',{status:401,headers:{'WWW-Authenticate':challenge(cfg),'Cache-Control':'no-store'}});}
  // No browser origins are expected. Do not enable cross-origin access.
  if(request.headers.has('Origin'))return json({error:'Origin not permitted'},403);
  if(request.method!=='POST')return new Response('Method not allowed',{status:405,headers:{Allow:'POST'}});
@@ -56,7 +60,7 @@ export async function handle(request,env,fetcher=fetch){
  if(m.method==='initialize'){
  const supported=['2025-03-26','2025-06-18','2025-11-25'];
  const protocolVersion=supported.includes(m.params?.protocolVersion)?m.params.protocolVersion:'2025-03-26';
- return json(rpc(m.id,{protocolVersion,capabilities:{tools:{}},serverInfo:{name:'academy-exam',version:'0.1.0'}}));
+ return json(rpc(m.id,{protocolVersion,capabilities:{tools:{}},serverInfo:{name:'academy-exam',version:'0.2.0'}}));
  }
  if(m.method==='ping')return json(rpc(m.id,{}));
  if(m.method==='tools/list')return json(rpc(m.id,{tools}));
