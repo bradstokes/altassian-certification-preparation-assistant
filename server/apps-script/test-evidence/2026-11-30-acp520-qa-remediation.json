@@ -1,0 +1,197 @@
+{
+  "date": "2026-11-30",
+  "credential": "ACP-520",
+  "bankRevision": "0.3.0",
+  "pluginVersion": "2.1.0",
+  "bankCount": 5,
+  "questions": 225,
+  "authorRevisions": {
+    "substantive": 30,
+    "editorialChoices": 195
+  },
+  "archivedOriginalItems": 225,
+  "verifiedReadback": true,
+  "bankMetrics": [
+    {
+      "paper": 1,
+      "reviewType": "v0.3.0 author editorial pass and structural readback, NOT engine validation",
+      "questions": 45,
+      "objectives": 16,
+      "domains": {
+        "ORG": 18,
+        "USERS": 13,
+        "ROLES": 6,
+        "ADV": 8
+      },
+      "positions": [
+        15,
+        15,
+        15
+      ],
+      "longest": 8,
+      "difficulty": "Editorial estimate only",
+      "candidateItems": 26,
+      "authorRevisions": 45,
+      "source": "Item source verification incomplete",
+      "blind": "PENDING",
+      "adversarial": "PENDING",
+      "semantic": "Flagged candidate overlap; unresolved",
+      "difficultyTarget": {
+        "FOUNDATIONAL": 7,
+        "APPLIED": 25,
+        "ADVANCED": 13
+      },
+      "historicalWeights": "PROVISIONAL",
+      "release": "BLOCK"
+    },
+    {
+      "paper": 2,
+      "reviewType": "v0.3.0 author editorial pass and structural readback, NOT engine validation",
+      "questions": 45,
+      "objectives": 16,
+      "domains": {
+        "ORG": 18,
+        "USERS": 13,
+        "ROLES": 6,
+        "ADV": 8
+      },
+      "positions": [
+        15,
+        15,
+        15
+      ],
+      "longest": 12,
+      "difficulty": "Editorial estimate only",
+      "candidateItems": 19,
+      "authorRevisions": 45,
+      "source": "Item source verification incomplete",
+      "blind": "PENDING",
+      "adversarial": "PENDING",
+      "semantic": "Flagged candidate overlap; unresolved",
+      "difficultyTarget": {
+        "FOUNDATIONAL": 7,
+        "APPLIED": 25,
+        "ADVANCED": 13
+      },
+      "historicalWeights": "PROVISIONAL",
+      "release": "BLOCK"
+    },
+    {
+      "paper": 3,
+      "reviewType": "v0.3.0 author editorial pass and structural readback, NOT engine validation",
+      "questions": 45,
+      "objectives": 16,
+      "domains": {
+        "ORG": 18,
+        "USERS": 13,
+        "ROLES": 6,
+        "ADV": 8
+      },
+      "positions": [
+        15,
+        15,
+        15
+      ],
+      "longest": 14,
+      "difficulty": "Editorial estimate only",
+      "candidateItems": 23,
+      "authorRevisions": 45,
+      "source": "Item source verification incomplete",
+      "blind": "PENDING",
+      "adversarial": "PENDING",
+      "semantic": "Flagged candidate overlap; unresolved",
+      "difficultyTarget": {
+        "FOUNDATIONAL": 7,
+        "APPLIED": 25,
+        "ADVANCED": 13
+      },
+      "historicalWeights": "PROVISIONAL",
+      "release": "BLOCK"
+    },
+    {
+      "paper": 4,
+      "reviewType": "v0.3.0 author editorial pass and structural readback, NOT engine validation",
+      "questions": 45,
+      "objectives": 16,
+      "domains": {
+        "ORG": 18,
+        "USERS": 13,
+        "ROLES": 6,
+        "ADV": 8
+      },
+      "positions": [
+        15,
+        15,
+        15
+      ],
+      "longest": 17,
+      "difficulty": "Editorial estimate only",
+      "candidateItems": 20,
+      "authorRevisions": 45,
+      "source": "Item source verification incomplete",
+      "blind": "PENDING",
+      "adversarial": "PENDING",
+      "semantic": "Flagged candidate overlap; unresolved",
+      "difficultyTarget": {
+        "FOUNDATIONAL": 7,
+        "APPLIED": 25,
+        "ADVANCED": 13
+      },
+      "historicalWeights": "PROVISIONAL",
+      "release": "BLOCK"
+    },
+    {
+      "paper": 5,
+      "reviewType": "v0.3.0 author editorial pass and structural readback, NOT engine validation",
+      "questions": 45,
+      "objectives": 16,
+      "domains": {
+        "ORG": 18,
+        "USERS": 13,
+        "ROLES": 6,
+        "ADV": 8
+      },
+      "positions": [
+        15,
+        15,
+        15
+      ],
+      "longest": 12,
+      "difficulty": "Editorial estimate only",
+      "candidateItems": 30,
+      "authorRevisions": 45,
+      "source": "Item source verification incomplete",
+      "blind": "PENDING",
+      "adversarial": "PENDING",
+      "semantic": "Flagged candidate overlap; unresolved",
+      "difficultyTarget": {
+        "FOUNDATIONAL": 7,
+        "APPLIED": 25,
+        "ADVANCED": 13
+      },
+      "historicalWeights": "PROVISIONAL",
+      "release": "BLOCK"
+    }
+  ],
+  "cueScreen": {
+    "strictlyLongestBefore": 149,
+    "strictlyLongestAfter": 63,
+    "total": 225,
+    "screeningBandPercent": [
+      20,
+      40
+    ],
+    "note": "Paper 1 falls below lower screen; inspect inverse cue. Not empirical calibration."
+  },
+  "semanticReview": {
+    "curatedOverlapClusters": 43,
+    "candidateItems": 118,
+    "disposition": "Unresolved; not proven duplicates"
+  },
+  "sourceReview": "Current official documentation retrieved for selected concepts; full per-option source adjudication incomplete",
+  "blindReview": "Not executed: independent reviewer unavailable in current context",
+  "adversarialReview": "Author-level challenge and cluster screening; independent per-item adversarial review pending",
+  "officialProfile": "Historical working allocation, not confirmed for current official guide",
+  "release": "BLOCK",
+  "privacy": "Aggregates only; no item text, keys, private IDs, learner records"
+}
