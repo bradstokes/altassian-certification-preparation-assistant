@@ -1,6 +1,6 @@
 # Releases and versioning
 
-This public repository carries a sanitised `plugin/` source mirror of the original private Academy at **v1.3.0**. The earlier privately installed plugin released versions 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.1.0 and 1.2.0. Their complete verified sources are **not all present** in this GitHub history; see `releases/versions.json`. Do not misrepresent a current mirror as an identical original historic release.
+This public repository carries a sanitised `plugin/` source mirror of the original private Academy at **v2.0.0**. The earlier privately installed plugin released versions 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.1.0 and 1.2.0. Their complete verified sources are **not all present** in this GitHub history; see `releases/versions.json`. Do not misrepresent a current mirror as an identical original historic release.
 
 The reusable **community starter kit** has independent docs/template versions. Ledger schema is currently **1.0.0**. A schema change must update `templates/ledger/ledger-schema.json`, `Code.gs`, CSVs and protocol documentation together.
 
@@ -10,3 +10,7 @@ For plugin changes: verify official sources, update curricula, run validation, a
 ## Security hardening note — November 2026
 
 Public source and packaging were reviewed after the community starter-kit release. The CI workflow is now SHA-pinned and read-only, with full-depth checkout and reachable-history credential scanning. The ZIP packager refuses symlinks and suspicious files. See [security audit](SECURITY_AUDIT.md) for residual provider-cache removal steps. No new version of the original privately installed Academy was published by these repository-only changes.
+
+## v2.0.0 — 30 November 2026
+
+Private Personal Edition published and read back successfully. Optional standalone owner-only Apps Script app, browser handoff, personal trust restrictions and terminal ledger reconciliation. See [security boundaries](../server/apps-script/PERSONAL-TRUST.md) and [test evidence](../server/apps-script/test-evidence/2026-11-30-browser-final.json). 95 operator-reported automated passes across successive revisions; three synthetic browser scenarios independently reconciled. No public marketplace approval or independent key isolation claimed.
