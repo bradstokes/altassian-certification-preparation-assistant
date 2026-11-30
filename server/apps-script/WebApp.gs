@@ -16,10 +16,12 @@ function webStatus_(actor,id){
  return lock_(()=>{
  const a=attempt_(id,actor),s=bankFor_(a),now=now_();expire_(a,s,now);
  const terminal=['COMPLETED','EXPIRED'].includes(a.v[5]);
+ const syncEvents=terminal?rows_(SHEETS.audit).filter(r=>r.v[1]===id&&['LEDGER_SYNC_OK','LEDGER_SYNC_FAILED'].includes(r.v[2])):[];
+ const lastSync=syncEvents.length?syncEvents[syncEvents.length-1].v[2]:null;
  const q=s.q[Number(a.v[10])],map=effective_(id);
  return {...status_(a,now),bankId:String(s.b.v[0]),title:String(s.p.v[2]),examCode:String(s.p.v[1]),total:s.q.length,format:String(s.p.v[7]),
  question:a.v[5]==='ACTIVE'&&q?{id:String(q[1]),number:Number(q[2]),stem:String(q[5]),options:json_(q[6])}:null,
- disposed:s.q.slice(0,Number(a.v[10])).map(x=>({id:String(x[1]),number:Number(x[2]),answer:map.has(x[1])?json_(map.get(x[1])[3]):[],confidence:map.has(x[1])?String(map.get(x[1])[4]):'Skipped'})),terminal};
+ disposed:s.q.slice(0,Number(a.v[10])).map(x=>({id:String(x[1]),number:Number(x[2]),answer:map.has(x[1])?json_(map.get(x[1])[3]):[],confidence:map.has(x[1])?String(map.get(x[1])[4]):'Skipped'})),terminal,ledgerStatus:terminal?(lastSync==='LEDGER_SYNC_OK'?'VERIFIED':lastSync==='LEDGER_SYNC_FAILED'?'FAILED':'UNKNOWN'):null};
  });
 }
 function webReviewItem_(actor,id,item){
@@ -57,10 +59,10 @@ function webDispatch_(actor,request){
  if(request.action==='finish'){apiRequire_(a.confirmed===true);const r=finishExamFor_(actor,a.attemptId,a.revision);return {attemptId:r.attemptId};}
  return (request.action==='pause'?pauseExamFor_:resumeExamFor_)(actor,a.attemptId,a.revision);
  case 'results':
- apiArgs_(a,['attemptId']);apiRequire_(apiId_(a.attemptId));return getExamResultsFor_(actor,a.attemptId);
+ apiArgs_(a,['attemptId']);apiRequire_(apiId_(a.attemptId));return lock_(()=>{const at=attempt_(a.attemptId,actor),s=bankFor_(at);expire_(at,s,now_());must_(['COMPLETED','EXPIRED'].includes(at.v[5]),'Results unavailable until finished');const r=resultWithReview_(at,s);return {...r,review:r.review.map((x,i)=>({...x,number:Number(s.q[i][2]),stem:String(s.q[i][5]),options:json_(s.q[i][6])}))};});
  case 'sync':
  apiArgs_(a,['attemptId']);apiRequire_(apiId_(a.attemptId));
- return lock_(()=>{const at=attempt_(a.attemptId,actor),s=bankFor_(at);must_(['COMPLETED','EXPIRED'].includes(at.v[5]),'Only terminal attempts can sync');return syncLedgerLocked_(at,s,false);});
+ return lock_(()=>{const at=attempt_(a.attemptId,actor),s=bankFor_(at);must_(['COMPLETED','EXPIRED'].includes(at.v[5]),'Only terminal attempts can sync');const summary=syncLedgerLocked_(at,s,false);append_(SHEETS.audit,[id_(),at.v[0],'LEDGER_SYNC_OK',utc_(),actor,JSON.stringify({revision:at.v[11],summary})]);return summary;});
  default:throw Error('ACTION_NOT_ALLOWED');
  }
 }
