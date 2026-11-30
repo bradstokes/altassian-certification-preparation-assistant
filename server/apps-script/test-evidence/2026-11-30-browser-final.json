@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "environment": "Owner-only Google Apps Script web application; isolated synthetic workbooks",
+  "evidence": "Operator-reported browser checks and independent readback of engine and ledger records",
+  "attempts": [
+    {
+      "fixture": "TEST-001",
+      "mode": "FLEXIBLE",
+      "status": "EXPIRED",
+      "correct": 2,
+      "total": 5
+    },
+    {
+      "fixture": "TEST-002",
+      "mode": "STRICT",
+      "status": "EXPIRED",
+      "correct": 1,
+      "total": 3,
+      "durationMs": 60000,
+      "finalisationDelayMs": 5947,
+      "unanswered": 2
+    },
+    {
+      "fixture": "TEST-003",
+      "mode": "STRICT",
+      "status": "COMPLETED",
+      "reason": "SUBMITTED",
+      "correct": 3,
+      "total": 3,
+      "durationMs": 300000,
+      "elapsedMs": 98412
+    }
+  ],
+  "ledger": {
+    "assessments": 3,
+    "questionResponses": 11,
+    "competencyRecords": 11,
+    "amendments": 1,
+    "checkpoints": 10,
+    "successfulSyncEvents": 11,
+    "duplicateRecords": 0
+  },
+  "browser": {
+    "manualSubmission": "operator reported and persisted terminal result verified",
+    "strictExpiry": "persisted terminal result verified",
+    "otherAccountDenied": "operator reported",
+    "answerKeyIsolation": "not verified"
+  },
+  "limitations": [
+    "Expiry finalises on interaction; no continuous background timer.",
+    "Automated 95-case results previously reported across successive revisions; not independently rerun here.",
+    "No certification credit; production configuration and answer-key isolation remain pending."
+  ],
+  "privacy": "No private account, spreadsheet, attempt or credential identifiers included."
+}
