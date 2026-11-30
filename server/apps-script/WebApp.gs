@@ -32,7 +32,7 @@ function webReviewItem_(actor,id,item){
 }
 function webBankList_(actor){
  return lock_(()=>{
- const used=new Set(rows_(SHEETS.attempts).filter(r=>r.v[1]===actor).map(r=>String(r.v[2])));
+ const used=new Set(rows_(SHEETS.attempts).map(r=>String(r.v[2])));
  return rows_(SHEETS.banks).filter(r=>r.v[3]==='LOCKED'&&!used.has(String(r.v[0]))).map(r=>{
  const s=snapshot_(r.v[0]);return s.digest===r.v[4]&&validate_(s).ok?{bankId:String(r.v[0]),examCode:String(s.p.v[1]),title:String(s.p.v[2]),version:String(r.v[2]),count:Number(s.p.v[4]),minutes:Number(s.p.v[5])}:null;
  }).filter(Boolean);
@@ -45,7 +45,7 @@ function webDispatch_(actor,request){
  case 'attempts':apiArgs_(a,[]);return listAttemptsFor_(actor);
  case 'start':apiArgs_(a,['bankId','mode']);apiRequire_(apiId_(a.bankId)&&['STRICT','FLEXIBLE'].includes(a.mode));
  // Reuse guard also enforced in startExamFor_ under engine lock.
- return startExamFor_(actor,a.bankId,a.mode);
+ return startExamFor_(actor,a.bankId,a.mode,true);
  case 'status':apiArgs_(a,['attemptId']);apiRequire_(apiId_(a.attemptId));return webStatus_(actor,a.attemptId);
  case 'review':apiArgs_(a,['attemptId','itemId']);apiRequire_(apiId_(a.attemptId)&&apiId_(a.itemId));return webReviewItem_(actor,a.attemptId,a.itemId);
  case 'answer':case 'amend':
