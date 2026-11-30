@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "version": "2.0.1",
+  "source": "Operator marked all four regression suite checklist entries complete",
+  "suites": {
+    "core": 29,
+    "ledger": 22,
+    "apiSecurity": 21,
+    "webApp": 26
+  },
+  "totalReportedPassed": 98,
+  "limitations": "Operator-reported; raw logs and deployed revision not independently verified. Live latency benchmark pending."
+}
