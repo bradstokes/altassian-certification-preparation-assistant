@@ -13,7 +13,7 @@
     "capabilities": []
   },
   "name": "atlassian-certification-academy",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "Community Atlassian exam preparation and per-learner private achievement tracking.",
   "author": {
     "name": "Atlassian Academy Contributors"
