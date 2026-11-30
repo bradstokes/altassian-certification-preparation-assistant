@@ -62,3 +62,7 @@ Full mocks require verified current official exam objectives, format and publish
 ## v2.0.0 — standalone Personal Edition
 
 Use the optional owner-only [Google Apps Script examination app](server/apps-script/STANDALONE.md). See the [personal trust security boundaries](server/apps-script/PERSONAL-TRUST.md) and [verified synthetic acceptance evidence](server/apps-script/test-evidence/2026-11-30-browser-final.json). The skills-only plugin hands off to the browser; no direct MCP or paid hosting is required. The separate application provides durable examination state and interaction-based server deadline enforcement, not independent proctoring or continuous background expiry. The connected account may access keys; this release explicitly prohibits connector key retrieval during live attempts.
+
+## Standalone engine v2.0.1 — accepted 30 November 2026
+
+98 automated regression passes reported by operator; 19/19 benchmark requests succeeded; synthetic TEST-004 completed 10/10 with checkpoint and final ledger readback verified. Ordinary answer median 5.66 seconds, checkpoint median 7.23 seconds; targets not met but operator reported noticeable improvement. No instrumented prior baseline. Benchmark ran in strict mode, so pause/resume latency not measured. Retain v2.0.1 for personal use; revisit performance only if necessary. See [benchmark evidence](server/apps-script/test-evidence/2026-11-30-performance-browser.json). Private skills plugin remains v2.0.0; engine version is independent. Production configuration restoration requires owner action.
